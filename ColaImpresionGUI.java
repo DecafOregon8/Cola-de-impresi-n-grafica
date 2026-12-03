@@ -1,7 +1,3 @@
-/**
-Edwin Ulises Pedrero Chavez
-20/09/2026
-**/
 import java.awt.*;
 import java.util.Random;
 import javax.swing.*;
