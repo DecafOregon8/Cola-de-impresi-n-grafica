@@ -2,10 +2,7 @@ import java.awt.*;
 import java.util.Random;
 import javax.swing.*;
 
-/**
- * Clase que simula el funcionamiento de una cola de impresión compartida.
- * Utiliza un arreglo circular para representar la estructura FIFO.
- */
+
 public class ColaImpresionGUI extends JFrame {
 
     // Atributos de la clase
