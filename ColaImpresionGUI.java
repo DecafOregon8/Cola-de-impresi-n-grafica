@@ -5,7 +5,6 @@ import javax.swing.*;
 
 public class ColaImpresionGUI extends JFrame {
 
-    // Atributos de la clase
     private String[] cola;
     private int frente;
     private int fin;
@@ -14,11 +13,7 @@ public class ColaImpresionGUI extends JFrame {
 
     private static final String[] COMPUTADORAS = {"PC1", "PC2", "PC3", "PC4", "PC5"};
 
-    /**
-     * Constructor de la clase.
-     * Inicializa el arreglo y define la capacidad máxima de la cola.
-     * @param capacidad Número máximo de trabajos que la cola puede contener.
-     */
+
     public ColaImpresionGUI(int capacidad) {
         super("Cola de impresión");
         this.CAPACIDAD = capacidad;
@@ -29,24 +24,17 @@ public class ColaImpresionGUI extends JFrame {
         construirInterfaz();
     }
 
-    /**
-     * Verifica si la cola alcanzó su capacidad máxima.
-     */
+
     public boolean estaLlena() {
         return cantidad == CAPACIDAD;
     }
 
-    /**
-     * Verifica si la cola no tiene trabajos pendientes.
-     */
+
     public boolean estaVacia() {
         return cantidad == 0;
     }
 
-    /**
-     * Selecciona al azar una PC (PC1 a PC5) y agrega su trabajo al final de la cola.
-     * Si la cola está llena, muestra un mensaje de error en vez de agregar.
-     */
+
     public void agregarTrabajo() {
         if (estaLlena()) {
             avisar("La cola de impresión está LLENA");
@@ -64,10 +52,7 @@ public class ColaImpresionGUI extends JFrame {
         mostrarCola();
     }
 
-    /**
-     * Elimina el primer elemento de la cola (el más antiguo) y muestra
-     * qué PC está siendo atendida. Si la cola está vacía, muestra un mensaje de error.
-     */
+
     public void imprimirDocumento() {
         if (estaVacia()) {
             avisar("La cola de impresión está VACÍA");
@@ -82,9 +67,7 @@ public class ColaImpresionGUI extends JFrame {
         actualizarCasillas();
     }
 
-    /**
-     * Muestra todos los trabajos pendientes, en orden de atención.
-     */
+
     public void mostrarCola() {
         actualizarCasillas();
         if (estaVacia()) {
@@ -99,7 +82,6 @@ public class ColaImpresionGUI extends JFrame {
         registrar(texto.toString());
     }
 
-    // ---------- Interfaz gráfica ----------
 
     private JLabel[] casillas;
     private JLabel contador;
@@ -160,7 +142,6 @@ public class ColaImpresionGUI extends JFrame {
         return boton;
     }
 
-    /** Redibuja las casillas en orden de atención. */
     private void actualizarCasillas() {
         for (int i = 0; i < CAPACIDAD; i++) {
             boolean ocupada = i < cantidad;
@@ -185,9 +166,7 @@ public class ColaImpresionGUI extends JFrame {
         JOptionPane.showMessageDialog(this, mensaje, "Aviso", JOptionPane.WARNING_MESSAGE);
     }
 
-    /**
-     * Método principal que abre la ventana.
-     */
+
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new ColaImpresionGUI(6).setVisible(true));
     }
